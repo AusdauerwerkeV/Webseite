@@ -1,0 +1,279 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const seasons = [
+	{
+		year: "2026",
+		events: [
+			{
+				start: "2026-12-13",
+				date: "13.12.2026",
+				title: "Saisonbesprechung",
+				category: "Vereinstermin",
+				time: "18:00 Uhr",
+			},
+		],
+	},
+	{
+		year: "2027",
+		events: [
+			{
+				start: "2027-02-17",
+				date: "17.02.2027",
+				title: "Mitgliederversammlung",
+				category: "Vereinstermin",
+				time: "18:00 Uhr",
+			},
+			{
+				start: "2027-04-16",
+				date: "16.04.–25.04.2027",
+				title: "Trainingslager",
+				category: "Trainingslager",
+				location: "Lago Maggiore",
+			},
+			{
+				start: "2027-05-28",
+				date: "28.05.–30.05.2027",
+				title: "Kennenlernwochenende",
+				category: "Vereinswochenende",
+				location: "Bad Tölz",
+			},
+			{
+				start: "2027-06-13",
+				date: "13.06.2027",
+				title: "Triathlon Bad Tölz",
+				category: "Wettkampf",
+				location: "Bad Tölz",
+			},
+			{
+				start: "2027-07-04",
+				date: "04.07.–05.07.2027",
+				title: "Challenge Roth",
+				category: "Gemeinsamer Ausflug",
+				note: "Wir sind als Zuschauer dabei.",
+			},
+			{
+				start: "2027-07-23",
+				date: "23.07.–25.07.2027",
+				title: "Rad am Ring",
+				category: "Rennen",
+				location: "Nürburgring",
+			},
+			{
+				start: "2027-09-19",
+				date: "19.09.2027",
+				title: "Brombachsee Triathlon",
+				category: "Wettkampf",
+				location: "Brombachsee",
+			},
+		],
+	},
+];
+---
+
+<SiteLayout
+	title="Kalender"
+	description="Feste Termine, Trainingslager und Rennen des Ausdauerwerk e.V. 2026 und 2027."
+>
+	<div class="calendar-page">
+		<header class="page-intro">
+			<p class="eyebrow">Gemeinsam unterwegs</p>
+			<h1>Termine &amp; Rennkalender</h1>
+			<p>
+				Von gemeinsamen Vereinswochenenden bis zu den Rennen der Saison: Hier findet ihr unsere
+				festen Termine für 2026 und 2027.
+			</p>
+		</header>
+
+		{seasons.map(({ year, events }) => (
+			<section class="season" aria-labelledby={`season-${year}`}>
+				<div class="season-heading">
+					<p class="eyebrow">Saison</p>
+					<h2 id={`season-${year}`}>{year}</h2>
+				</div>
+				<ol class="event-list">
+					{events.map((event) => (
+						<li class="event-row">
+							<time class="event-date" datetime={event.start}>
+								{event.date}
+							</time>
+							<div class="event-details">
+								<p class="event-category">{event.category}</p>
+								<h3>{event.title}</h3>
+								{(event.time || event.location || event.note) && (
+									<p class="event-meta">
+										{event.time && <span>{event.time}</span>}
+										{event.location && <span>{event.location}</span>}
+										{event.note && <span>{event.note}</span>}
+									</p>
+								)}
+							</div>
+						</li>
+					))}
+				</ol>
+			</section>
+		))}
+	</div>
+</SiteLayout>
+
+<style>
+	.calendar-page {
+		width: min(1120px, calc(100% - 3rem));
+		margin: 0 auto;
+		padding: clamp(3rem, 7vw, 5.5rem) 0 6rem;
+	}
+
+	.page-intro {
+		max-width: 760px;
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.eyebrow {
+		margin: 0 0 0.8rem;
+		color: #1f7284;
+		font-size: 0.75rem;
+		font-weight: 750;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 1rem;
+		color: #252b37;
+		font-size: clamp(2.6rem, 6vw, 4.8rem);
+		font-weight: 700;
+		line-height: 1.02;
+		letter-spacing: -0.065em;
+		text-wrap: balance;
+	}
+
+	.page-intro > p:last-child {
+		max-width: 620px;
+		margin-bottom: 0;
+		color: #515967;
+		font-size: 1.08rem;
+		line-height: 1.7;
+	}
+
+	.season + .season {
+		margin-top: 3.5rem;
+	}
+
+	.season-heading {
+		display: flex;
+		margin-bottom: 1rem;
+		padding: 0 0.25rem;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.season-heading .eyebrow {
+		margin-bottom: 0;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		color: #252b37;
+		font-size: 1.7rem;
+		font-weight: 750;
+		letter-spacing: -0.04em;
+	}
+
+	.event-list {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		gap: 0.55rem;
+		list-style: none;
+	}
+
+	.event-row {
+		display: grid;
+		min-height: 92px;
+		grid-template-columns: minmax(185px, 0.32fr) 1fr;
+		overflow: hidden;
+		background: #fff;
+		border: 1px solid #e1e6e5;
+		border-radius: 0.2rem;
+		box-shadow: 0 2px 8px rgb(37 43 55 / 4%);
+	}
+
+	.event-date {
+		display: flex;
+		padding: 1rem 1.2rem;
+		align-items: center;
+		color: #a4e3e5;
+		background: #155966;
+		font-size: clamp(0.9rem, 1.5vw, 1.08rem);
+		font-weight: 750;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.015em;
+	}
+
+	.event-details {
+		display: flex;
+		min-width: 0;
+		padding: 0.9rem 1.3rem;
+		align-items: flex-start;
+		justify-content: center;
+		flex-direction: column;
+	}
+
+	.event-category {
+		margin-bottom: 0.2rem;
+		color: #1f7284;
+		font-size: 0.68rem;
+		font-weight: 750;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin-bottom: 0;
+		color: #252b37;
+		font-size: clamp(1.05rem, 2vw, 1.3rem);
+		font-weight: 750;
+		line-height: 1.25;
+	}
+
+	.event-meta {
+		display: flex;
+		margin: 0.3rem 0 0;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		color: #65707c;
+		font-size: 0.88rem;
+		line-height: 1.45;
+	}
+
+	@media (max-width: 600px) {
+		.calendar-page {
+			width: calc(100% - 2rem);
+			padding-bottom: 4rem;
+		}
+
+		.event-row {
+			grid-template-columns: minmax(125px, 0.42fr) 1fr;
+		}
+
+		.event-date {
+			padding: 0.85rem 0.7rem;
+			font-size: 0.82rem;
+		}
+
+		.event-details {
+			padding: 0.8rem 0.85rem;
+		}
+
+		.event-meta {
+			font-size: 0.82rem;
+		}
+	}
+</style>

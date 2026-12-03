@@ -35,9 +35,10 @@ const withBase = (url: string) => `${baseUrl}${url.replace(/^\/+/, "")}`;
 				<nav aria-label="Hauptnavigation und soziale Medien">
 					<a href={withBase("/")} aria-current={path === "/" ? "page" : undefined}>Start</a>
 					<a href={withBase("/verein/")} aria-current={path.startsWith("/verein") ? "page" : undefined}>Verein</a>
+					<a href={withBase("/kalender/")} aria-current={path.startsWith("/kalender") ? "page" : undefined}>Kalender</a>
 					<a href={withBase("/events/")} aria-current={path.startsWith("/events") ? "page" : undefined}>Events</a>
 					<a href={withBase("/bildergalerie/")} aria-current={path.startsWith("/bildergalerie") ? "page" : undefined}>
-						Bildergalerie
+						Bilder
 					</a>
 					<a
 						class="social-link"

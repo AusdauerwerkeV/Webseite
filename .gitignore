@@ -10,6 +10,8 @@ node_modules/
 wetransfer_*/
 # Raw sponsor materials may contain print files and brand guides; publish only selected assets from public/images/sponsors/
 Sponsoren/
+# High-resolution source footage; publish only the optimized web video
+Hafencity_01554563.mov
 
 # Local assistant instructions and generated discussion PDFs
 AGENTS.md

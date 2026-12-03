@@ -6,6 +6,8 @@ Die Vereinswebsite wird mit Astro erstellt. Die Seiten sind statisch und können
 
 Voraussetzung ist Node.js 22.23.4 oder neuer.
 
+Zum Starten per Doppelklick `Start-Webseite-lokal.bat` im Projektordner oder die Verknüpfung auf dem Desktop verwenden. Die Datei startet Astro im Hintergrund und öffnet die lokale Website im Browser.
+
 ```powershell
 npm.cmd install
 npm.cmd run dev
@@ -15,7 +17,7 @@ Die lokale Vorschau ist anschließend unter `http://localhost:4321` erreichbar. 
 
 ## Aktueller Stand
 
-Die Startseite zeigt den Trikot-Farbton, die Navigation, eine kurze Hero-Filmsequenz mit dem Slogan „Zusammen mehr Strecke machen.“ und das Vereinslogo. Die Vereinsseite enthält eine Kurzbeschreibung, den Vorstand, einen Platzhalter für die Vereinsgeschichte und eine responsive Sponsorwand mit acht Sponsorlogos. Kontakt, Impressum und Datenschutz enthalten Informationen zum Verein und zur Website. In der oberen Navigation führen die Instagram- und YouTube-Symbole zu den Vereinsprofilen. Events und Bildergalerie sind noch leer.
+Die Startseite zeigt den Trikot-Farbton, die Navigation, eine kurze Hero-Filmsequenz mit dem Slogan „Zusammen mehr Strecke machen.“ und das Vereinslogo. Die Vereinsseite enthält eine Kurzbeschreibung, den Vorstand, die Vereinsgeschichte und eine responsive Unterstützerwand mit acht Logos. Der Kalender listet feste Vereinstermine, Trainingslager und Wettkämpfe für 2026 und 2027. Unter Events erscheinen Rückblicke auf vergangene Rennen; die ersten Berichte folgen. Kontakt, Impressum und Datenschutz enthalten Informationen zum Verein und zur Website. In der oberen Navigation führen die Instagram- und YouTube-Symbole zu den Vereinsprofilen. Die Bilder-Seite ist noch leer.
 
 ## GitHub Pages
 

@@ -2,4 +2,96 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
-<SiteLayout title="Events" description="Events des Ausdauerwerk e.V." />
+<SiteLayout
+	title="Events"
+	description="Rückblicke auf vergangene Rennen und gemeinsame Events des Ausdauerwerk e.V."
+>
+	<div class="events-page">
+		<header class="page-intro">
+			<p class="eyebrow">Gemeinsam erlebt</p>
+			<h1>Events &amp; Rennberichte</h1>
+			<p>
+				Hier teilen wir Rückblicke auf vergangene Rennen und gemeinsame Erlebnisse unseres Vereins.
+			</p>
+		</header>
+		<section class="coming-soon" aria-labelledby="events-heading">
+			<p class="eyebrow">Unsere Erlebnisse</p>
+			<h2 id="events-heading">Die ersten Rennberichte folgen</h2>
+			<p>
+				Bald findet ihr hier Geschichten, Eindrücke und Bilder von den Rennen, die wir gemeinsam
+				erlebt haben.
+			</p>
+		</section>
+	</div>
+</SiteLayout>
+
+<style>
+	.events-page {
+		width: min(1120px, calc(100% - 3rem));
+		margin: 0 auto;
+		padding: clamp(3rem, 7vw, 5.5rem) 0 6rem;
+	}
+
+	.page-intro {
+		max-width: 760px;
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.eyebrow {
+		margin: 0 0 0.8rem;
+		color: #1f7284;
+		font-size: 0.75rem;
+		font-weight: 750;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	h1,
+	h2,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 1rem;
+		color: #252b37;
+		font-size: clamp(2.6rem, 6vw, 4.8rem);
+		font-weight: 700;
+		line-height: 1.02;
+		letter-spacing: -0.065em;
+		text-wrap: balance;
+	}
+
+	.page-intro > p:last-child,
+	.coming-soon > p:last-child {
+		max-width: 620px;
+		margin-bottom: 0;
+		color: #515967;
+		font-size: 1.08rem;
+		line-height: 1.7;
+	}
+
+	.coming-soon {
+		max-width: 760px;
+		padding: clamp(1.5rem, 4vw, 2.5rem);
+		background: #fff;
+		border: 1px solid #e1e6e5;
+		border-radius: 0.2rem;
+		box-shadow: 0 2px 8px rgb(37 43 55 / 4%);
+	}
+
+	h2 {
+		margin-bottom: 0.75rem;
+		color: #252b37;
+		font-size: clamp(1.4rem, 3vw, 1.8rem);
+		font-weight: 750;
+		letter-spacing: -0.04em;
+	}
+
+	@media (max-width: 600px) {
+		.events-page {
+			width: calc(100% - 2rem);
+			padding-bottom: 4rem;
+		}
+	}
+</style>

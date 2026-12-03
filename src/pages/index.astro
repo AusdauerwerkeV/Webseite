@@ -14,7 +14,7 @@ const withBase = (url: string) => `${baseUrl}${url.replace(/^\/+/, "")}`;
 	<section class="hero" aria-labelledby="hero-title">
 		<img
 			class="hero-image"
-			src={withBase("/images/ausdauerwerk-hero.jpg")}
+			src={withBase("/images/hafencity-poster.jpg")}
 			alt=""
 			aria-hidden="true"
 			fetchpriority="high"
@@ -26,6 +26,7 @@ const withBase = (url: string) => `${baseUrl}${url.replace(/^\/+/, "")}`;
 			playsinline
 			loop
 			preload="auto"
+			poster={withBase("/images/hafencity-poster.jpg")}
 			aria-label="Filmsequenz des Ausdauerwerk e.V."
 		>
 			<source src={withBase("/videos/startsequenz.mp4")} type="video/mp4" />
