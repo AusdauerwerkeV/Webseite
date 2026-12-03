@@ -28,12 +28,25 @@ const boardMembers = [
 ];
 const sponsors = [
 	{ name: "CURREX", image: `${baseUrl}images/sponsors/currex.png` },
-	{ name: "Di Carlo Museo & Vino di Maranello", image: `${baseUrl}images/sponsors/di-carlo.jpg` },
+	{
+		name: "Di Carlo Museo & Vino di Maranello",
+		image: `${baseUrl}images/sponsors/di-carlo.jpg`,
+		presentation: "di-carlo",
+	},
 	{ name: "Dürr & Feil Builtech Group", image: `${baseUrl}images/sponsors/duerr-feil.png` },
 	{ name: "Klout Design & Werbetechnik", image: `${baseUrl}images/sponsors/klout.svg` },
 	{ name: "WKS Haustechnik", image: `${baseUrl}images/sponsors/wks-haustechnik.jpg` },
 	{ name: "ESW Luft- und Klimatechnik", image: `${baseUrl}images/sponsors/esw.png` },
-	{ name: "IGH Ingenieurgesellschaften", image: `${baseUrl}images/sponsors/igh.png` },
+	{
+		name: "IGH Ingenieurgesellschaften",
+		image: `${baseUrl}images/sponsors/igh.png`,
+		presentation: "igh-top",
+	},
+	{
+		name: "IGH Real Estate Consulting",
+		image: `${baseUrl}images/sponsors/igh.png`,
+		presentation: "igh-bottom",
+	},
 	{ name: "Tour Ginkgo – Rollt für kranke Kinder", image: `${baseUrl}images/sponsors/tourginkgo.png` },
 ];
 ---
@@ -130,9 +143,11 @@ const sponsors = [
 				</div>
 			</div>
 			<div class="sponsors-wall" role="list" aria-label="Sponsorenlogos">
-				{sponsors.map(({ name, image }) => (
+				{sponsors.map(({ name, image, presentation = "standard" }) => (
 					<div class="sponsor-tile" role="listitem">
-						<img src={image} alt={name} loading="lazy" decoding="async" />
+						<div class={`sponsor-mark sponsor-mark--${presentation}`}>
+							<img src={image} alt={name} loading="lazy" decoding="async" />
+						</div>
 					</div>
 				))}
 			</div>
@@ -322,16 +337,68 @@ const sponsors = [
 		box-shadow: 0 2px 6px rgb(37 43 55 / 5%);
 	}
 
-	.sponsor-tile img {
+	.sponsor-mark {
+		display: grid;
+		width: 100%;
+		height: 105px;
+		place-items: center;
+	}
+
+	.sponsor-mark img {
 		display: block;
 		width: 100%;
 		max-height: 105px;
 		object-fit: contain;
 	}
 
+	.sponsor-mark--di-carlo {
+		position: relative;
+		height: auto;
+		aspect-ratio: 3.2 / 1;
+		overflow: hidden;
+	}
+
+	.sponsor-mark--di-carlo img,
+	.sponsor-mark--igh-top img,
+	.sponsor-mark--igh-bottom img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-height: none;
+		object-fit: cover;
+		clip-path: inset(0 1.5% 0 0);
+	}
+
+	.sponsor-mark--di-carlo img {
+		object-position: center;
+	}
+
+	.sponsor-mark--igh-top,
+	.sponsor-mark--igh-bottom {
+		position: relative;
+		width: 90%;
+		height: auto;
+		aspect-ratio: 11 / 3;
+		overflow: hidden;
+	}
+
+	.sponsor-mark--igh-top img {
+		object-position: center top;
+	}
+
+	.sponsor-mark--igh-bottom img {
+		object-position: center bottom;
+		transform: translateY(-6px);
+	}
+
 	@media (max-width: 760px) {
 		.content {
 			width: calc(100% - 2rem);
+		}
+
+		.sponsor-mark--igh-bottom img {
+			transform: translateY(-2px);
 		}
 
 		.introduction {
@@ -363,6 +430,10 @@ const sponsors = [
 		.sponsor-tile {
 			min-height: 120px;
 			padding: 0.75rem;
+		}
+
+		.sponsor-mark--di-carlo {
+			aspect-ratio: 2.2 / 1;
 		}
 
 		.history {
