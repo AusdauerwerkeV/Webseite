@@ -5,8 +5,16 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
 	? import.meta.env.BASE_URL
 	: `${import.meta.env.BASE_URL}/`;
 const boardMembers = [
-	{ role: "Vorsitzender", name: "Simon Blessinger", image: null },
-	{ role: "Stellvertretender Vorsitzender", name: "Emanuel Rassel", image: null },
+	{
+		role: "Vorsitzender",
+		name: "Simon Blessinger",
+		image: `${baseUrl}images/board/Simon.jpeg`,
+	},
+	{
+		role: "Stellvertretender Vorsitzender",
+		name: "Emanuel Rassel",
+		image: `${baseUrl}images/board/Emanuel.jpeg`,
+	},
 	{
 		role: "Kassenwart",
 		name: "Nico Hoffmann",
@@ -52,7 +60,6 @@ const sponsors = [
 					<p class="eyebrow">Die Menschen dahinter</p>
 					<h2 id="board-title">Unser Vorstand</h2>
 				</div>
-				<p>Weitere Fotos und Informationen folgen.</p>
 			</div>
 			<div class="board-grid">
 				{boardMembers.map(({ role, name, image }) => (
