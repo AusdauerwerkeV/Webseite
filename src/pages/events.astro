@@ -14,14 +14,48 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 				Hier teilen wir Rückblicke auf vergangene Rennen und gemeinsame Erlebnisse unseres Vereins.
 			</p>
 		</header>
-		<section class="coming-soon" aria-labelledby="events-heading">
-			<p class="eyebrow">Unsere Erlebnisse</p>
-			<h2 id="events-heading">Die ersten Rennberichte folgen</h2>
+		<article class="event-report" aria-labelledby="hamburg-shooting-title">
+			<p class="eyebrow">20.–22. März 2026 · Hamburg</p>
+			<h2 id="hamburg-shooting-title">Fotoshooting im Rahmen der Kooperation mit CURREX</h2>
 			<p>
-				Bald findet ihr hier Geschichten, Eindrücke und Bilder von den Rennen, die wir gemeinsam
-				erlebt haben.
+				Vom 20. bis 22. März 2026 waren Simon, Emanuel, Nico, Til und Dominik für ein Fotoshooting
+				in Hamburg. Im Rahmen unserer Kooperation mit CURREX sind gemeinsam mit CURREX, Satellite
+				Creative House und 2bscene Fotos und Videos entstanden.
 			</p>
-		</section>
+			<p>
+				Weitere Einblicke:
+			</p>
+			<nav class="report-links" aria-label="Weiterführende Links">
+				<a
+					class="report-link"
+					href="https://www.currex.de/pages/athleten"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="CURREX-Athletenprofil (öffnet in neuem Tab)"
+				>CURREX-Athletenprofil</a>
+				<a
+					class="report-link"
+					href="https://www.satellite-creativehouse.com/currex-ausdauerwerk"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Projektseite von Satellite Creative House (öffnet in neuem Tab)"
+				>Satellite Creative House</a>
+				<a
+					class="report-link"
+					href="https://2b-scene.de"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="2b-scene-Website (öffnet in neuem Tab)"
+				>2b-scene</a>
+				<a
+					class="report-link"
+					href="https://www.instagram.com/p/DYhd9KrDBqs/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Instagram-Beitrag zur Kooperation mit CURREX (öffnet in neuem Tab)"
+				>CURREX-Kooperation</a>
+			</nav>
+		</article>
 	</div>
 </SiteLayout>
 
@@ -62,8 +96,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 		text-wrap: balance;
 	}
 
-	.page-intro > p:last-child,
-	.coming-soon > p:last-child {
+	.page-intro > p:last-child {
 		max-width: 620px;
 		margin-bottom: 0;
 		color: #515967;
@@ -71,13 +104,44 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 		line-height: 1.7;
 	}
 
-	.coming-soon {
+	.event-report {
 		max-width: 760px;
 		padding: clamp(1.5rem, 4vw, 2.5rem);
 		background: #fff;
 		border: 1px solid #e1e6e5;
 		border-radius: 0.2rem;
 		box-shadow: 0 2px 8px rgb(37 43 55 / 4%);
+	}
+
+	.event-report > p:not(.eyebrow) {
+		color: #515967;
+		font-size: 1rem;
+		line-height: 1.7;
+	}
+
+	.report-links {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.8rem 1.5rem;
+	}
+
+	.report-link {
+		min-width: 0;
+		color: #1f7284;
+		font-weight: 650;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+		transition: color 160ms ease;
+	}
+
+	.report-link:hover {
+		color: #155966;
+	}
+
+	.report-link:focus-visible {
+		outline: 3px solid #1f7284;
+		outline-offset: 2px;
 	}
 
 	h2 {
@@ -92,6 +156,10 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 		.events-page {
 			width: calc(100% - 2rem);
 			padding-bottom: 4rem;
+		}
+
+		.report-links {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

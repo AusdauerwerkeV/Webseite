@@ -48,6 +48,11 @@ const sponsors = [
 		presentation: "igh-bottom",
 	},
 	{ name: "Tour Ginkgo – Rollt für kranke Kinder", image: `${baseUrl}images/sponsors/tourginkgo.png` },
+	{
+		name: "VÉLOKINETIC",
+		image: `${baseUrl}images/sponsors/velokinetik-mark.jpg`,
+		presentation: "velokinetik",
+	},
 ];
 ---
 
@@ -57,9 +62,8 @@ const sponsors = [
 >
 	<div class="content">
 		<section class="introduction" aria-labelledby="verein-title">
-			<p class="eyebrow">Ausdauerwerk e.V.</p>
 			<h1 id="verein-title">
-				Sport verbindet.<br /><span>Ausdauer auch.</span>
+				Sport verbindet<br /><span>Ausdauer auch</span>
 			</h1>
 			<p class="intro-copy">
 				Wir sind ein Ausdauersportverein mit dem Fahrrad im Mittelpunkt. Unsere Mitglieder sind
@@ -70,8 +74,8 @@ const sponsors = [
 		<section class="board" aria-labelledby="board-title">
 			<div class="section-heading">
 				<div>
-					<p class="eyebrow">Die Menschen dahinter</p>
 					<h2 id="board-title">Unser Vorstand</h2>
+					<p class="eyebrow">Die Menschen dahinter</p>
 				</div>
 			</div>
 			<div class="board-grid">
@@ -105,8 +109,12 @@ const sponsors = [
 		</section>
 
 		<section class="history" aria-labelledby="history-title">
-			<p class="eyebrow">Wie alles begann</p>
-			<h2 id="history-title">Von einer Idee zu einer Gemeinschaft.</h2>
+			<div class="section-heading">
+				<div>
+					<h2 id="history-title">Von einer Idee zu einer Gemeinschaft</h2>
+					<p class="eyebrow">Wie alles begann</p>
+				</div>
+			</div>
 			<p>
 				Alles begann mit einem großen Ziel: Rad am Ring 2026. Aus der Idee, dieses besondere
 				Rennen gemeinsam zu bestreiten, entstand schnell eine größere Vision. Am 4. Januar 2026
@@ -188,6 +196,7 @@ const sponsors = [
 		font-weight: 700;
 		line-height: 1.02;
 		letter-spacing: -0.065em;
+		text-align: center;
 	}
 
 	h1 span {
@@ -215,15 +224,13 @@ const sponsors = [
 		padding: 2rem 0;
 	}
 
-	.history h2 {
-		margin-bottom: 0.9rem;
-	}
-
-	.history p:last-child {
+	.history > p:last-child {
 		margin-bottom: 0;
-		color: #515967;
-		font-size: 1.05rem;
+		color: #1f7284;
+		font-size: 1.2rem;
+		font-weight: 700;
 		line-height: 1.75;
+		text-align: center;
 	}
 
 	.section-heading {
@@ -381,6 +388,24 @@ const sponsors = [
 		height: auto;
 		aspect-ratio: 11 / 3;
 		overflow: hidden;
+	}
+
+	.sponsor-mark--velokinetik {
+		position: relative;
+		width: 90%;
+		height: auto;
+		aspect-ratio: 3.73 / 1;
+		overflow: hidden;
+		background: #181a1b;
+	}
+
+	.sponsor-mark--velokinetik img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-height: none;
+		object-fit: cover;
 	}
 
 	.sponsor-mark--igh-top img {
